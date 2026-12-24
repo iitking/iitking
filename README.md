@@ -407,11 +407,6 @@ class NiveshKumarMeena:
 
 </div>
 
-<sub><b>Contribution graph</b></sub><br/>
-<img src="https://ghchart.rshah.org/6366f1/iitking" width="100%"/>
-
-</div>
-
 ---
 
 ## 📈 Codeforces Rating
@@ -422,21 +417,10 @@ class NiveshKumarMeena:
 
 ---
 
-## 🐍 Contribution Graph
+##  Contribution Graph
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iitking/iitking/output/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iitking/iitking/output/github-snake.svg">
-  <img alt="GitHub Snake" src="https://raw.githubusercontent.com/iitking/iitking/output/github-snake.svg">
-</picture>
-
----
-
-## 🏆 GitHub Trophies
-
-<div align="center">
-
-<img src="https://github-profile-trophy.vercel.app/?username=iitking&theme=tokyonight&no-frame=true&row=1&column=7&margin-w=4" alt="GitHub Trophies" />
+<sub><b>Contribution graph</b></sub><br/>
+<img src="https://ghchart.rshah.org/6366f1/iitking" width="100%"/>
 
 </div>
 
