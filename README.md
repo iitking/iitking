@@ -407,6 +407,19 @@ class NiveshKumarMeena:
 
 </div>
 
+<sub><b>Contribution graph</b></sub><br/>
+<img src="https://ghchart.rshah.org/6366f1/iitking" width="100%"/>
+
+</div>
+
+---
+
+## 📈 Codeforces Rating
+
+<p align="center">
+  <img src="./assets/codeforces.svg" alt="Codeforces rating graph" width="100%">
+</p>
+
 ---
 
 ## 🐍 Contribution Graph
