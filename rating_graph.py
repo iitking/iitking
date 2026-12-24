@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import requests
 
-HANDLE = "vaishnavi12__"
+HANDLE = "imnivesh"
 
 r = requests.get("https://codeforces.com/api/user.rating",
                  params={"handle": HANDLE}, timeout=30)
