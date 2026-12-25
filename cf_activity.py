@@ -96,22 +96,22 @@ def generate_svg(handle: str, subs: list[dict], out_path: str) -> None:
     start_sunday = current_sunday - timedelta(weeks=52)
 
     cols = 53
-    cell = 12
-    gap = 3
+    cell = 15
+    gap = 2
     step = cell + gap
 
-    left_pad = 38
+    left_pad = 36
     top_pad = 22
     grid_w = cols * step - gap
-    width = left_pad + grid_w + 10
-    height = 250
+    width = left_pad + grid_w + 5
+    height = 265
 
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '  <style>',
-        '    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; fill: #767676; }',
-        '    .stat-val { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 500; fill: #24292f; }',
-        '    .stat-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #767676; }',
+        '    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #767676; }',
+        '    .stat-val { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 500; fill: #24292f; }',
+        '    .stat-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #767676; }',
         '    @media (prefers-color-scheme: dark) {',
         '      .stat-val { fill: #e6edf3; }',
         '      .label, .stat-sub { fill: #8b949e; }',
@@ -156,10 +156,10 @@ def generate_svg(handle: str, subs: list[dict], out_path: str) -> None:
                 f'<title>{d.isoformat()}: {count} submissions</title></rect>'
             )
 
-    # 2x3 Stats Grid (clean, no outer box)
+    # 2x3 Stats Grid (same compact size below larger heatmap)
     stats_y1 = top_pad + 7 * step + 38
     stats_y2 = stats_y1 + 60
-    col_x = [left_pad, left_pad + 275, left_pad + 550]
+    col_x = [left_pad, left_pad + 305, left_pad + 610]
 
     row1 = [
         (f"{cnt_all} problems", "solved for all time"),
