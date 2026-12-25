@@ -38,13 +38,13 @@ def max_streak(dates: set) -> int:
 
 
 def cell_color(count: int) -> str:
-    # Matches ghchart.rshah.org/6366f1 indigo palette
+    # Exact ghchart.rshah.org/6366f1 palette
     if count <= 0:
-        return "#eeeeee"
+        return "#EEEEEE"
     if count == 1:
-        return "#c7d2fe"
+        return "#b0b3ff"
     if count <= 3:
-        return "#818cf8"
+        return "#9699ff"
     if count <= 5:
         return "#6366f1"
     return "#4338ca"
@@ -96,35 +96,34 @@ def generate_svg(handle: str, subs: list[dict], out_path: str) -> None:
     start_sunday = current_sunday - timedelta(weeks=52)
 
     cols = 53
-    cell = 15
+    cell = 10
     gap = 2
     step = cell + gap
 
-    left_pad = 36
-    top_pad = 22
-    grid_w = cols * step - gap
-    width = left_pad + grid_w + 5
-    height = 265
+    left_pad = 27
+    top_pad = 20
+    width = 663
+    height = 202
 
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '  <style>',
-        '    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #767676; }',
-        '    .stat-val { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 23px; font-weight: 500; fill: #24292f; }',
-        '    .stat-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #767676; }',
+        '    .day-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9px; fill: #767676; }',
+        '    .month-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; fill: #767676; }',
+        '    .stat-val { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 500; fill: #24292f; }',
+        '    .stat-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.5px; fill: #767676; }',
         '    @media (prefers-color-scheme: dark) {',
         '      .stat-val { fill: #e6edf3; }',
-        '      .label, .stat-sub { fill: #8b949e; }',
+        '      .day-label, .month-label, .stat-sub { fill: #8b949e; }',
         '    }',
         '  </style>',
     ]
 
-    # Day labels (Mon=1, Wed=3, Fri=5)
-    for row, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        y = top_pad + row * step + 10
-        svg_parts.append(f'  <text x="{left_pad - 8}" y="{y}" text-anchor="end" class="label">{name}</text>')
+    # Day labels matching ghchart.rshah.org (Mon, Wed, Fri)
+    for row, y_pos, name in [(1, 40, "Mon"), (3, 64, "Wed"), (5, 89, "Fri")]:
+        svg_parts.append(f'  <text x="0" y="{y_pos}" text-anchor="start" class="day-label">{name}</text>')
 
-    # Month labels & heatmap cells (prevent overlapping labels)
+    # Month labels & sharp square heatmap cells matching ghchart.rshah.org
     last_label_x = -100
     last_month_labeled = None
     for col in range(cols):
@@ -140,8 +139,8 @@ def generate_svg(handle: str, subs: list[dict], out_path: str) -> None:
                     month_to_show = d.strftime("%b")
                     last_month_labeled = m_key
                     break
-        if month_to_show and (x - last_label_x) >= 32 and col < cols - 1:
-            svg_parts.append(f'  <text x="{x}" y="{top_pad - 7}" class="label">{month_to_show}</text>')
+        if month_to_show and (x - last_label_x) >= 24 and col < cols - 1:
+            svg_parts.append(f'  <text x="{x}" y="10" class="month-label">{month_to_show}</text>')
             last_label_x = x
 
         for row in range(7):
@@ -152,14 +151,14 @@ def generate_svg(handle: str, subs: list[dict], out_path: str) -> None:
             count = daily_activity.get(d, 0)
             color = cell_color(count)
             svg_parts.append(
-                f'  <rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{color}">'
+                f'  <rect style="fill:{color};shape-rendering:crispedges;" x="{x}" y="{y}" width="{cell}" height="{cell}">'
                 f'<title>{d.isoformat()}: {count} submissions</title></rect>'
             )
 
-    # 2x3 Stats Grid (same compact size below larger heatmap)
-    stats_y1 = top_pad + 7 * step + 38
-    stats_y2 = stats_y1 + 60
-    col_x = [left_pad, left_pad + 305, left_pad + 610]
+    # 2x3 Stats Grid (same visual size below)
+    stats_y1 = 136
+    stats_y2 = 178
+    col_x = [left_pad, left_pad + 215, left_pad + 430]
 
     row1 = [
         (f"{cnt_all} problems", "solved for all time"),
@@ -174,11 +173,11 @@ def generate_svg(handle: str, subs: list[dict], out_path: str) -> None:
 
     for idx, (val, sub) in enumerate(row1):
         svg_parts.append(f'  <text x="{col_x[idx]}" y="{stats_y1}" class="stat-val">{val}</text>')
-        svg_parts.append(f'  <text x="{col_x[idx]}" y="{stats_y1 + 17}" class="stat-sub">{sub}</text>')
+        svg_parts.append(f'  <text x="{col_x[idx]}" y="{stats_y1 + 13}" class="stat-sub">{sub}</text>')
 
     for idx, (val, sub) in enumerate(row2):
         svg_parts.append(f'  <text x="{col_x[idx]}" y="{stats_y2}" class="stat-val">{val}</text>')
-        svg_parts.append(f'  <text x="{col_x[idx]}" y="{stats_y2 + 17}" class="stat-sub">{sub}</text>')
+        svg_parts.append(f'  <text x="{col_x[idx]}" y="{stats_y2 + 13}" class="stat-sub">{sub}</text>')
 
     svg_parts.append("</svg>")
 
