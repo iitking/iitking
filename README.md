@@ -417,12 +417,11 @@ class NiveshKumarMeena:
 
 ---
 
-##  Contribution Graph
+### 🗓️ Contribution Activity
 
-<sub><b>Contribution graph</b></sub><br/>
-<img src="https://ghchart.rshah.org/6366f1/iitking" width="100%"/>
-
-</div>
+<p align="center">
+  <img src="https://ghchart.rshah.org/6366f1/iitking" width="95%" alt="GitHub Contribution Graph" />
+</p>
 
 ---
 
