@@ -17,10 +17,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests matplotlib
-      - run: python rating_graph.py
+      - run: |
+          python rating_graph.py
+          python cf_activity.py
       - name: Commit graph
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
-          git diff --cached --quiet || (git commit -m "Update rating graph" && git push)
+          git diff --cached --quiet || (git commit -m "Update Codeforces graphs" && git push)

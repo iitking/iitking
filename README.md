@@ -409,10 +409,18 @@ class NiveshKumarMeena:
 
 ---
 
-## 📈 Codeforces Rating
+## 📈 Codeforces Rating & Activity
 
 <p align="center">
-  <img src="./assets/codeforces.svg" alt="Codeforces rating graph" width="100%">
+  <a href="https://codeforces.com/profile/imnivesh">
+    <img src="./assets/codeforces.svg" alt="Codeforces rating graph" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://codeforces.com/profile/imnivesh">
+    <img src="./assets/codeforces_activity.svg" alt="Codeforces activity heatmap and problem stats" width="100%">
+  </a>
 </p>
 
 ---
