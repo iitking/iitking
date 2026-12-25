@@ -2,7 +2,7 @@ name: Update rating graph
 
 on:
   schedule:
-    - cron: "30 0 * * *"   # daily 6:00 AM IST
+    - cron: "0 */6 * * *"  # every 6 hours
   workflow_dispatch:
 
 permissions:
