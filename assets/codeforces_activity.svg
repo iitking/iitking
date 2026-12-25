@@ -394,17 +394,17 @@
   <rect style="fill:#9699ff;shape-rendering:crispedges;" x="651" y="56" width="10" height="10"><title>2026-12-23: 2 submissions</title></rect>
   <rect style="fill:#4338ca;shape-rendering:crispedges;" x="651" y="68" width="10" height="10"><title>2026-12-24: 13 submissions</title></rect>
   <rect style="fill:#9699ff;shape-rendering:crispedges;" x="651" y="80" width="10" height="10"><title>2026-12-25: 2 submissions</title></rect>
-  <rect style="fill:#EEEEEE;shape-rendering:crispedges;" x="651" y="92" width="10" height="10"><title>2026-12-26: 0 submissions</title></rect>
-  <text x="27" y="136" class="stat-val">15 problems</text>
+  <rect style="fill:#b0b3ff;shape-rendering:crispedges;" x="651" y="92" width="10" height="10"><title>2026-12-26: 1 submissions</title></rect>
+  <text x="27" y="136" class="stat-val">16 problems</text>
   <text x="27" y="149" class="stat-sub">solved for all time</text>
-  <text x="242" y="136" class="stat-val">15 problems</text>
+  <text x="242" y="136" class="stat-val">16 problems</text>
   <text x="242" y="149" class="stat-sub">solved for the last year</text>
-  <text x="457" y="136" class="stat-val">15 problems</text>
+  <text x="457" y="136" class="stat-val">16 problems</text>
   <text x="457" y="149" class="stat-sub">solved for the last month</text>
-  <text x="27" y="178" class="stat-val">5 days</text>
+  <text x="27" y="178" class="stat-val">6 days</text>
   <text x="27" y="191" class="stat-sub">in a row max.</text>
-  <text x="242" y="178" class="stat-val">5 days</text>
+  <text x="242" y="178" class="stat-val">6 days</text>
   <text x="242" y="191" class="stat-sub">in a row for the last year</text>
-  <text x="457" y="178" class="stat-val">5 days</text>
+  <text x="457" y="178" class="stat-val">6 days</text>
   <text x="457" y="191" class="stat-sub">in a row for the last month</text>
 </svg>
