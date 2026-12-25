@@ -419,7 +419,7 @@ class NiveshKumarMeena:
 
 <p align="center">
   <a href="https://codeforces.com/profile/imnivesh">
-    <img src="./assets/codeforces_activity.svg" alt="Codeforces activity heatmap and problem stats" width="95%">
+    <img src="./assets/codeforces_activity.svg" alt="Codeforces activity heatmap and problem stats" width="100%">
   </a>
 </p>
 
