@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import requests
 
-HANDLE = "imnivesh"
+HANDLE = "kakuji"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
